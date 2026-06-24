@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Grup {{ daerah }}{% endblock %}
+{% block content %}
+<div style="background:linear-gradient(135deg,#1B4FD8,#10B981); padding:40px 0; color:white; text-align:center; margin-bottom:32px">
+  <h1 style="font-size:2rem; font-weight:800; margin-bottom:8px">📍 {{ daerah }}</h1>
+  <p style="opacity:.9">{{ produk.count }} produk tersedia di daerah ini</p>
+</div>
+<div class="container">
+  <div class="daerah-list" style="margin-bottom:28px">
+    {% for k, v in daerah_list %}
+      <a href="{% url 'grup_daerah' daerah=k %}" class="daerah-pill {% if daerah == k %}active{% endif %}">{{ v }}</a>
+    {% endfor %}
+  </div>
+  {% if produk %}
+  <div class="produk-grid">
+    {% for p in produk %}
+    <a href="{% url 'detail_produk' pk=p.pk %}" class="produk-card">
+      <div class="produk-card-img">
+        {% if p.foto %}<img src="{{ p.foto.url }}" alt="{{ p.nama_produk }}">
+        {% else %}📦{% endif %}
+      </div>
+      <div class="produk-card-body">
+        <div class="produk-card-nama">{{ p.nama_produk }}</div>
+        <div class="produk-card-harga">{{ p.harga_format }}</div>
+        <div class="produk-card-meta">
+          <span class="badge badge-kondisi-{{ p.kondisi|lower }}">{{ p.kondisi }}</span>
+          <span class="badge badge-kategori">{{ p.kategori }}</span>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><div class="icon">📦</div><h3>Belum ada produk di {{ daerah }}</h3></div>
+  {% endif %}
+</div>
+{% endblock %}

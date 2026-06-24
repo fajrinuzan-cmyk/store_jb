@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block title %}{{ produk.nama_produk }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="detail-layout">
+    <!-- Foto & Deskripsi -->
+    <div>
+      <div class="detail-foto" style="position:relative">
+        {% if produk.foto %}
+          <img src="{{ produk.foto.url }}" alt="{{ produk.nama_produk }}" style="cursor:zoom-in" onclick="bukaLightboxGambar('{{ produk.foto.url }}', '{{ produk.nama_produk }}')">
+        {% else %}
+          <div class="detail-foto-placeholder">🎮</div>
+        {% endif %}
+        <div class="status-badge-large status-{{ produk.status }}">
+          {% if produk.status == 'sold' %}🔴 SOLD{% else %}✅ READY{% endif %}
+        </div>
+      </div>
+      <div style="background:white; border-radius:12px; border:1px solid var(--border); padding:24px; margin-top:20px">
+        <h3 style="font-size:1rem; font-weight:700; margin-bottom:12px">Deskripsi Stock</h3>
+        <p style="color:var(--gray); line-height:1.8; white-space:pre-line">{{ produk.deskripsi }}</p>
+      </div>
+    </div>
+
+    <!-- Info Sticky -->
+    <div>
+      <div class="detail-info">
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <span class="badge badge-game">🎮 {{ produk.game }}</span>
+          <span class="badge badge-kategori">{{ produk.kategori }}</span>
+          <span class="badge badge-status-{{ produk.status }} badge-lg">{% if produk.status == 'sold' %}🔴 SOLD{% else %}✅ READY{% endif %}</span>
+        </div>
+        <h1 style="font-size:1.4rem; font-weight:800; margin-top:12px">{{ produk.nama_produk }}</h1>
+        <div class="detail-harga">{{ produk.harga_format }}</div>
+        <div class="detail-meta">
+          <div class="detail-meta-item">🎮 <strong>{{ produk.game }}</strong></div>
+          <div class="detail-meta-item">👀 <span>{{ produk.dilihat }} kali dilihat</span></div>
+          <div class="detail-meta-item">🕐 <span>{{ produk.tanggal_upload|date:"d M Y" }}</span></div>
+        </div>
+
+        <div class="detail-actions">
+          {% if produk.status == 'sold' %}
+          <div style="background:#FEE2E2; color:#991B1B; padding:14px; border-radius:10px; text-align:center; font-weight:700; margin-bottom:12px">
+            🔴 Stock ini sudah TERJUAL
+          </div>
+          <a href="{% url 'cari' %}?game={{ produk.game }}" class="btn btn-outline btn-block">Lihat Stock Lain →</a>
+          {% else %}
+          {% if produk.no_wa %}
+          <a href="https://wa.me/{{ produk.no_wa }}?text=Halo admin, saya tertarik dengan akun *{{ produk.nama_produk }}* (Rp {{ produk.harga }}). Masih available?" target="_blank" class="btn btn-success btn-lg btn-block">
+            📱 Order via WhatsApp
+          </a>
+          {% endif %}
+          <a href="{% url 'kontak' %}" class="btn btn-outline btn-block">❓ Tanya Admin</a>
+          {% endif %}
+
+          {% if user.is_authenticated and user.is_staff %}
+          <div style="margin-top:16px; border-top:1px solid var(--border); padding-top:16px">
+            <p style="font-size:.8rem; color:var(--gray); margin-bottom:8px; font-weight:600">⚙️ Panel Admin</p>
+            <form method="post" action="{% url 'toggle_status' pk=produk.pk %}" style="margin-bottom:8px">
+              {% csrf_token %}
+              {% if produk.status == 'ready' %}
+              <button type="submit" class="btn btn-danger btn-block btn-sm">🔴 Tandai SOLD</button>
+              {% else %}
+              <button type="submit" class="btn btn-success btn-block btn-sm">✅ Tandai READY</button>
+              {% endif %}
+            </form>
+            <a href="{% url 'edit_produk' pk=produk.pk %}" class="btn btn-outline btn-block btn-sm">✏️ Edit Stock</a>
+            <a href="{% url 'hapus_produk' pk=produk.pk %}" class="btn btn-danger btn-block btn-sm" style="margin-top:6px">🗑️ Hapus Stock</a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Stock Lain Game Sama
+      {% if produk_lain %}
+      <div style="margin-top:20px">
+        <div class="section-title">🎮 Stock {{ produk.game }} Lainnya</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+          {% for p in produk_lain %}
+          <a href="{% url 'detail_produk' pk=p.pk %}" class="produk-card">
+            <div class="produk-card-img" style="position:relative">
+              {% if p.foto %}<img src="{{ p.foto.url }}" alt="{{ p.nama_produk }}">
+              <button type="button" class="img-zoom-btn" onclick="event.preventDefault(); event.stopPropagation(); bukaLightboxGambar('{{ p.foto.url }}', '{{ p.nama_produk }}')"><span class="img-zoom-btn-circle">🔍</span></button>
+              {% else %}🎮{% endif %}
+              <div class="status-overlay status-{{ p.status }}">{{ p.status|upper }}</div>
+            </div>
+            <div class="produk-card-body">
+              <div class="produk-card-nama">{{ p.nama_produk }}</div>
+              <div class="produk-card-harga" style="font-size:.9rem">{{ p.harga_format }}</div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div> -->
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="tutupLightboxGambar()">
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <button class="lightbox-close" onclick="tutupLightboxGambar()">✕</button>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption"></p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function bukaLightboxGambar(src, judul) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-caption').textContent = judul;
+  document.getElementById('lightbox').classList.add('aktif');
+  document.body.style.overflow = 'hidden';
+}
+function tutupLightboxGambar() {
+  document.getElementById('lightbox').classList.remove('aktif');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') tutupLightboxGambar(); });
+</script>
+{% endblock %}

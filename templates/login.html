@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Login Admin{% endblock %}
+{% block content %}
+<div class="auth-container">
+  <div class="auth-card">
+    <div style="text-align:center; margin-bottom:28px">
+      <div style="font-size:2.5rem; margin-bottom:8px">🔐</div>
+      <h2 style="font-size:1.5rem; font-weight:800">Login Admin</h2>
+      <p style="color:var(--gray); font-size:.9rem; margin-top:6px">Halaman ini khusus untuk admin GameStock</p>
+    </div>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          <label>{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <div class="form-error">{{ field.errors.0 }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px">Masuk →</button>
+    </form>
+    <div style="text-align:center; margin-top:20px">
+      <a href="{% url 'home' %}" style="color:var(--gray); font-size:.9rem">← Kembali ke Home</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block title %}Profil {{ profil_user.username }}{% endblock %}
+{% block content %}
+<div class="profil-header">
+  <div class="profil-header-inner">
+    <div class="profil-avatar">
+      {% if profil.foto_profil %}<img src="{{ profil.foto_profil.url }}" alt="Foto">
+      {% else %}{{ profil_user.username|first|upper }}{% endif %}
+    </div>
+    <div>
+      <div class="profil-nama">{{ profil_user.username }}</div>
+      <div class="profil-daerah">🎮 {{ profil.game_favorit }}</div>
+      <div class="profil-daerah" style="margin-top:4px">
+        <span class="stars">
+          {% with rata=profil.rata_rating %}
+          {% for i in "12345" %}
+            {% if forloop.counter <= rata %}⭐{% else %}<span class="star-empty">☆</span>{% endif %}
+          {% endfor %}
+          {% endwith %}
+        </span>
+        {{ profil.rata_rating }}/5 ({{ profil.jumlah_rating }} ulasan)
+      </div>
+      <div class="profil-stats">
+        <div class="profil-stat">
+          <div class="profil-stat-num">{{ produk_dijual.count }}</div>
+          <div class="profil-stat-label">Stock Aktif</div>
+        </div>
+        <div class="profil-stat">
+          <div class="profil-stat-num">{{ profil.jumlah_rating }}</div>
+          <div class="profil-stat-label">Ulasan</div>
+        </div>
+      </div>
+      {% if user.is_authenticated and user == profil_user %}
+        <a href="{% url 'edit_profil' %}" class="btn btn-outline" style="margin-top:12px; color:white; border-color:rgba(255,255,255,.5)">✏️ Edit Profil</a>
+      {% endif %}
+    </div>
+    {% if user.is_authenticated and user != profil_user %}
+    <div style="margin-left:auto; display:flex; flex-direction:column; gap:10px">
+      <a href="{% url 'chat_dengan' username=profil_user.username %}" class="btn btn-outline" style="color:white; border-color:rgba(255,255,255,.6)">💬 Kirim Pesan</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="container">
+  <div style="display:grid; grid-template-columns:2fr 1fr; gap:28px; padding-bottom:40px">
+    <div>
+      <!-- Stock Dijual -->
+      <div class="section-title" style="margin-bottom:16px">🏷️ Stock Dijual ({{ produk_dijual.count }})</div>
+      {% if produk_dijual %}
+      <div class="produk-grid" style="grid-template-columns: repeat(auto-fill, minmax(180px, 1fr))">
+        {% for p in produk_dijual %}
+        <a href="{% url 'detail_produk' pk=p.pk %}" class="produk-card">
+          <div class="produk-card-img">
+            {% if p.foto %}<img src="{{ p.foto.url }}" alt="{{ p.nama_produk }}">
+            {% else %}📦{% endif %}
+          </div>
+          <div class="produk-card-body">
+            <div class="produk-card-nama">{{ p.nama_produk }}</div>
+            <div class="produk-card-harga">{{ p.harga_format }}</div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <div class="icon">📦</div>
+        <p>Belum ada stock dijual</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <div>
+      <!-- Beri Rating -->
+      {% if user.is_authenticated and user != profil_user %}
+      <div style="background:white; border-radius:12px; border:1px solid var(--border); padding:20px; margin-bottom:20px">
+        <div class="section-title" style="font-size:1rem">⭐ Beri Rating</div>
+        {% if sudah_rating %}
+          <p style="color:var(--gray); font-size:.9rem">Kamu sudah memberikan rating.</p>
+        {% else %}
+        <form method="post" action="{% url 'beri_rating' username=profil_user.username %}">
+          {% csrf_token %}
+          {% for field in rating_form %}
+          <div class="form-group" style="margin-bottom:12px">
+            <label style="font-size:.85rem; font-weight:600; display:block; margin-bottom:4px">{{ field.label }}</label>
+            {{ field }}
+          </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-primary btn-block btn-sm">Kirim Rating</button>
+        </form>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <!-- Ulasan -->
+      <div style="background:white; border-radius:12px; border:1px solid var(--border); padding:20px">
+        <div class="section-title" style="font-size:1rem">💬 Ulasan ({{ rating_list.count }})</div>
+        {% for r in rating_list %}
+        <div style="padding:12px 0; border-bottom:1px solid var(--border)">
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px">
+            <strong style="font-size:.9rem">{{ r.pemberi.username }}</strong>
+            <span class="stars" style="font-size:.9rem">
+              {% for i in "12345" %}
+                {% if forloop.counter <= r.nilai %}⭐{% endif %}
+              {% endfor %}
+            </span>
+          </div>
+          {% if r.komentar %}<p style="font-size:.85rem; color:var(--gray)">{{ r.komentar }}</p>{% endif %}
+          <div style="font-size:.75rem; color:var(--gray); margin-top:4px">{{ r.tanggal|date:"d M Y" }}</div>
+        </div>
+        {% empty %}
+        <p style="color:var(--gray); font-size:.9rem">Belum ada ulasan.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+select, textarea, input { width:100%; padding:8px 12px; border:2px solid var(--border); border-radius:8px; font-family:inherit; outline:none; }
+select:focus, textarea:focus, input:focus { border-color:var(--primary); }
+</style>
+{% endblock %}

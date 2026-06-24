@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Tentang Kami{% endblock %}
+{% block content %}
+
+<div class="hero" style="padding:48px 20px">
+  <h1>🎮 Tentang GameStock</h1>
+  <p>Platform cek & beli akun game terpercaya di Indonesia</p>
+</div>
+
+<div class="container" style="max-width:860px; padding:48px 20px">
+
+  <div class="info-card">
+    <div class="info-card-icon">🚀</div>
+    <div>
+      <h2>Apa itu GameStock?</h2>
+      <p>GameStock adalah platform yang memudahkan kamu untuk mengecek ketersediaan dan membeli akun game pilihan seperti Valorant, Mobile Legends, Dragon Nest Classic, dan masih banyak lagi. Kami hadir untuk menghubungkan pembeli dengan stock akun berkualitas secara transparan.</p>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-icon">🎯</div>
+    <div>
+      <h2>Misi Kami</h2>
+      <p>Menyediakan platform yang simpel, jujur, dan aman untuk transaksi akun game. Setiap stock yang tampil di sini diverifikasi dan dikelola langsung oleh tim admin kami, sehingga kamu tidak perlu khawatir soal keamanan.</p>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-icon">🛡️</div>
+    <div>
+      <h2>Keamanan Transaksi</h2>
+      <p>Kami mengutamakan keamanan pembeli. Setiap akun yang terdaftar telah melalui pengecekan admin. Proses pembelian dilakukan via WhatsApp langsung dengan admin untuk memastikan transparansi penuh.</p>
+    </div>
+  </div>
+
+  <div class="fitur-grid" style="margin-top:40px">
+    <div class="fitur-item">
+      <div class="fitur-icon">✅</div>
+      <h3>Stock Terverifikasi</h3>
+      <p>Semua stock dikelola langsung oleh admin terpercaya</p>
+    </div>
+    <div class="fitur-item">
+      <div class="fitur-icon">⚡</div>
+      <h3>Proses Cepat</h3>
+      <p>Hubungi admin via WA, deal, selesai!</p>
+    </div>
+    <div class="fitur-item">
+      <div class="fitur-icon">💎</div>
+      <h3>Harga Terbaik</h3>
+      <p>Harga transparan, tidak ada biaya tersembunyi</p>
+    </div>
+    <div class="fitur-item">
+      <div class="fitur-icon">🎮</div>
+      <h3>Multi Game</h3>
+      <p>Tersedia untuk berbagai game populer</p>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:48px">
+    <a href="{% url 'cari' %}" class="btn btn-primary" style="margin-right:12px">Lihat Stock →</a>
+    <a href="{% url 'kontak' %}" class="btn btn-outline">Hubungi Kami</a>
+  </div>
+</div>
+{% endblock %}

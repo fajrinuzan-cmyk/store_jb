@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}Testimoni{% endblock %}
+{% block content %}
+
+<div class="hero" style="padding:48px 20px">
+  <h1>⭐ Testimoni Pembeli</h1>
+  <p>Bukti nyata transaksi dari pelanggan setia GameStock</p>
+</div>
+
+<div class="container" style="padding:40px 20px">
+
+  <!-- Filter game + tombol tambah admin -->
+  <div class="testi-toolbar">
+    <div class="daerah-list" style="flex:1">
+      <a href="{% url 'testimoni_list' %}" class="daerah-pill {% if not game_filter %}active{% endif %}">Semua Game</a>
+      {% for kode, nama in game_list %}
+        <a href="?game={{ kode }}" class="daerah-pill {% if game_filter == kode %}active{% endif %}">{{ nama }}</a>
+      {% endfor %}
+    </div>
+    {% if user.is_authenticated and user.is_staff %}
+    <a href="{% url 'tambah_testimoni' %}" class="btn btn-primary" style="white-space:nowrap">
+      + Tambah Testimoni
+    </a>
+    {% endif %}
+  </div>
+
+  <!-- Grid testimoni -->
+  {% if testimoni %}
+  <div class="testi-grid">
+    {% for t in testimoni %}
+    <div class="testi-card">
+      <!-- Screenshot -->
+      <div class="testi-img-wrap" onclick="bukaLightbox('{{ t.screenshot.url }}', '{{ t.nama_pembeli }}')">
+        <img src="{{ t.screenshot.url }}" alt="Testimoni {{ t.nama_pembeli }}" class="testi-img">
+        <div class="testi-img-overlay"><span class="testi-zoom-icon">🔍</span></div>
+      </div>
+      <!-- Info -->
+      <div class="testi-body">
+        <div class="testi-meta">
+          <span class="badge badge-game">🎮 {{ t.game }}</span>
+          <span class="testi-tanggal">{{ t.tanggal|date:"d M Y" }}</span>
+        </div>
+        <p class="testi-keterangan">{{ t.keterangan }}</p>
+        <div class="testi-footer">
+          <div class="testi-nama">
+            <div class="testi-avatar">{{ t.nama_pembeli|first|upper }}</div>
+            <span>{{ t.nama_pembeli }}</span>
+          </div>
+          {% if user.is_authenticated and user.is_staff %}
+          <form method="post" action="{% url 'hapus_testimoni' pk=t.pk %}" onsubmit="return confirm('Hapus testimoni ini?')">
+            {% csrf_token %}
+            <button type="submit" class="btn-hapus-testi">🗑️</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">⭐</div>
+    <h3>Belum ada testimoni{% if game_filter %} untuk {{ game_filter }}{% endif %}</h3>
+    <p>Testimoni akan muncul setelah admin menambahkannya.</p>
+  </div>
+  {% endif %}
+
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="tutupLightbox()">
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <button class="lightbox-close" onclick="tutupLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption"></p>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function bukaLightbox(src, nama) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-caption').textContent = 'Testimoni dari ' + nama;
+  document.getElementById('lightbox').classList.add('aktif');
+  document.body.style.overflow = 'hidden';
+}
+function tutupLightbox() {
+  document.getElementById('lightbox').classList.remove('aktif');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') tutupLightbox(); });
+</script>
+{% endblock %}

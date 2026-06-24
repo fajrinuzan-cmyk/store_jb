@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Tambah Testimoni{% endblock %}
+{% block content %}
+<div class="container" style="max-width:640px; padding:48px 20px">
+
+  <div style="margin-bottom:24px">
+    <a href="{% url 'testimoni_list' %}" style="color:var(--gray); font-size:.9rem">← Kembali ke Testimoni</a>
+    <h1 style="font-size:1.6rem; font-weight:800; margin-top:10px">Tambah Testimoni</h1>
+    <p style="color:var(--gray)">Upload screenshot dan keterangan transaksi dari pembeli</p>
+  </div>
+
+  <div class="form-card">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label>Nama Pembeli</label>
+        {{ form.nama_pembeli }}
+        {% if form.nama_pembeli.errors %}<div class="form-error">{{ form.nama_pembeli.errors.0 }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label>Game</label>
+        {{ form.game }}
+        {% if form.game.errors %}<div class="form-error">{{ form.game.errors.0 }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label>Keterangan Transaksi</label>
+        {{ form.keterangan }}
+        {% if form.keterangan.errors %}<div class="form-error">{{ form.keterangan.errors.0 }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label>Screenshot Bukti Transaksi</label>
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-icon">📸</div>
+          <p class="upload-text">Klik atau drag & drop screenshot di sini</p>
+          <p class="upload-hint">Format: JPG, PNG, WEBP — Maks. 5MB</p>
+          {{ form.screenshot }}
+        </div>
+        <div class="preview-wrap" id="previewWrap" style="display:none">
+          <img id="previewImg" src="" alt="Preview">
+          <button type="button" class="preview-hapus" onclick="hapusPreview()">✕ Ganti Gambar</button>
+        </div>
+        {% if form.screenshot.errors %}<div class="form-error">{{ form.screenshot.errors.0 }}</div>{% endif %}
+      </div>
+
+      <div style="display:flex; gap:12px; margin-top:24px">
+        <button type="submit" class="btn btn-primary" style="flex:1">✅ Simpan Testimoni</button>
+        <a href="{% url 'testimoni_list' %}" class="btn btn-outline">Batal</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const input = document.querySelector('input[type="file"]');
+const uploadArea = document.getElementById('uploadArea');
+const previewWrap = document.getElementById('previewWrap');
+const previewImg = document.getElementById('previewImg');
+
+input.style.display = 'none';
+uploadArea.addEventListener('click', () => input.click());
+
+uploadArea.addEventListener('dragover', e => {
+  e.preventDefault();
+  uploadArea.classList.add('dragover');
+});
+uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+uploadArea.addEventListener('drop', e => {
+  e.preventDefault();
+  uploadArea.classList.remove('dragover');
+  if (e.dataTransfer.files[0]) {
+    input.files = e.dataTransfer.files;
+    tampilPreview(e.dataTransfer.files[0]);
+  }
+});
+
+input.addEventListener('change', () => {
+  if (input.files[0]) tampilPreview(input.files[0]);
+});
+
+function tampilPreview(file) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    previewImg.src = e.target.result;
+    uploadArea.style.display = 'none';
+    previewWrap.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function hapusPreview() {
+  input.value = '';
+  previewImg.src = '';
+  previewWrap.style.display = 'none';
+  uploadArea.style.display = 'flex';
+}
+</script>
+{% endblock %}

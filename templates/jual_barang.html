@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}{% if edit %}Edit{% else %}Jual{% endif %} Barang{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="form-card">
+    <div class="form-title">{% if edit %}✏️ Edit Produk{% else %}🎮 Upload Stock{% endif %}</div>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="form-group">
+        <label>{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}
+          {% for error in field.errors %}
+            <div class="error-msg">{{ error }}</div>
+          {% endfor %}
+        {% endif %}
+        {% if field.help_text %}
+          <div style="font-size:.8rem; color:var(--gray); margin-top:4px">{{ field.help_text }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <div style="display:flex; gap:12px; margin-top:8px">
+        <button type="submit" class="btn btn-primary btn-lg">
+          {% if edit %}💾 Simpan Perubahan{% else %}🚀 Upload Stock{% endif %}
+        </button>
+        <a href="{% url 'home' %}" class="btn btn-outline btn-lg">Batal</a>
+      </div>
+    </form>
+  </div>
+</div>
+<style>
+  .form-card { max-width: 700px; }
+  input[type=text], input[type=number], select, textarea, input[type=file] {
+    width: 100%; padding: 11px 14px;
+    border: 2px solid var(--border); border-radius: 8px;
+    font-size: .95rem; font-family: inherit; outline: none; transition: border-color .2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+  textarea { min-height: 120px; resize: vertical; }
+</style>
+{% endblock %}

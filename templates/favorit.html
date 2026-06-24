@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Favorit{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="section">
+    <div class="section-title">❤️ Stock Favorit</div>
+    {% if favorit %}
+    <div class="produk-grid">
+      {% for f in favorit %}
+      <a href="{% url 'detail_produk' pk=f.produk.pk %}" class="produk-card">
+        <div class="produk-card-img" style="position:relative">
+          {% if f.produk.foto %}<img src="{{ f.produk.foto.url }}" alt="{{ f.produk.nama_produk }}">
+          {% else %}🎮{% endif %}
+          <div class="status-overlay status-{{ f.produk.status }}">{{ f.produk.status|upper }}</div>
+        </div>
+        <div class="produk-card-body">
+          <div class="produk-card-nama">{{ f.produk.nama_produk }}</div>
+          <div class="produk-card-harga">{{ f.produk.harga_format }}</div>
+          <div class="produk-card-meta">
+            <span class="badge badge-game">🎮 {{ f.produk.game }}</span>
+            <span class="badge badge-status-{{ f.produk.status }}">{{ f.produk.status|upper }}</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="icon">🤍</div>
+      <h3>Belum ada favorit</h3>
+      <p>Simpan stock yang kamu suka</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

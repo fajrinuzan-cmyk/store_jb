@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% block title %}Cara Beli & Cara Jual{% endblock %}
+{% block content %}
+
+<div class="hero" style="padding:48px 20px">
+  <h1>📖 Panduan Lengkap</h1>
+  <p>Cara beli akun game di GameStock — simpel, aman, dan cepat</p>
+</div>
+
+<div class="container" style="max-width:860px; padding:48px 20px">
+
+  <!-- CARA BELI -->
+  <div class="panduan-section">
+    <div class="panduan-header beli">
+      <span class="panduan-header-icon">🛒</span>
+      <h2>Cara Beli Akun Game</h2>
+    </div>
+
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Pilih Game & Browse Stock</h3>
+          <p>Kunjungi halaman <a href="{% url 'cari' %}">Stock</a> dan pilih game yang kamu inginkan. Gunakan filter game, kategori, dan status untuk mempersempit pencarian.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Cek Detail Akun</h3>
+          <p>Klik akun yang menarik perhatianmu. Baca deskripsi, cek spesifikasi, harga, dan pastikan status masih <span class="badge badge-status-ready">READY</span> sebelum melanjutkan.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Hubungi Admin via WhatsApp</h3>
+          <p>Klik tombol <strong>"Chat via WA"</strong> pada halaman detail akun. Kamu akan langsung terhubung ke admin kami. Sebutkan akun mana yang ingin dibeli.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Konfirmasi & Pembayaran</h3>
+          <p>Admin akan mengkonfirmasi ketersediaan akun dan memberikan instruksi pembayaran. Kami menerima transfer bank, e-wallet (GoPay, OVO, DANA), pembeli dapat mengajukan pembelian melalui Rekber 
+            dengan admin Rekber Famous.
+          </p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h3>Terima Akun 🎉</h3>
+          <p>Setelah pembayaran dikonfirmasi, data akun akan dikirimkan langsung via WhatsApp. Ganti password segera setelah menerima akun!</p>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="tips-box">
+      <h4>💡 Tips Aman Beli Akun</h4>
+      <ul>
+        <li>Selalu transaksi melalui WA admin resmi yang tercantum di halaman produk</li>
+        <li>Jangan transfer sebelum admin mengkonfirmasi stock masih ready</li>
+        <li>Simpan bukti pembayaran sampai akun berhasil diterima</li>
+        <li>Segera ganti password dan email setelah akun diterima</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="height: 48px"></div>
+
+  <!-- CARA JUAL / TITIP STOCK -->
+  <div class="panduan-section">
+    <div class="panduan-header jual">
+      <span class="panduan-header-icon">📦</span>
+      <h2>Cara Titip / Jual Akun</h2>
+    </div>
+
+    <p style="color:var(--gray); margin-bottom:28px">Punya akun game yang ingin dijual? Titipkan ke GameStock dan kami akan bantu jualkan untuk kamu!</p>
+
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Hubungi Admin via WhatsApp</h3>
+          <p>Kirim pesan ke admin kami dan sampaikan bahwa kamu ingin menitipkan akun untuk dijual. Sertakan detail game dan spesifikasi akun.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Kirim Detail Akun</h3>
+          <p>Admin akan meminta detail lengkap seperti screenshot akun, rank, hero/skin yang dimiliki, dan harga yang kamu inginkan.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Verifikasi oleh Admin</h3>
+          <p>Tim admin akan memverifikasi akun kamu. Proses ini biasanya memakan waktu 1–24 jam. Setelah disetujui, akun akan di-upload ke situs.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Akun Terjual & Dana Diterima</h3>
+          <p>Saat akun berhasil terjual, kami akan menghubungimu dan mentransfer dana sesuai kesepakatan awal setelah dikurangi komisi.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips-box tips-box-jual">
+      <h4>📋 Syarat Akun yang Diterima</h4>
+      <ul>
+        <li>Akun masih dapat diakses penuh (email & password valid)</li>
+        <li>Bukan akun hasil cheat / banned permanen</li>
+        <li>Harga sesuai dengan kondisi dan kelengkapan akun</li>
+        <li>Penjual bertanggung jawab atas keaslian akun yang dititipkan</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:48px">
+    <a href="{% url 'cari' %}" class="btn btn-primary" style="margin-right:12px">Lihat Stock Sekarang →</a>
+    <a href="{% url 'kontak' %}" class="btn btn-outline">Hubungi Admin</a>
+  </div>
+
+</div>
+{% endblock %}

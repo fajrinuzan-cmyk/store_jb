@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Chat{% endblock %}
+{% block content %}
+<div class="container" style="padding:32px 20px; max-width:640px">
+  <h2 style="font-size:1.3rem; font-weight:700; margin-bottom:20px">💬 Pesan</h2>
+  {% if lawan_bicara %}
+  <div style="background:white; border-radius:12px; border:1px solid var(--border); overflow:hidden">
+    {% for u in lawan_bicara %}
+    <a href="{% url 'chat_dengan' username=u.username %}" style="display:flex; align-items:center; gap:14px; padding:16px 20px; border-bottom:1px solid var(--border); transition:background .15s">
+      <div style="width:46px; height:46px; border-radius:50%; background:var(--primary); display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:1.1rem; flex-shrink:0">
+        {{ u.username|first|upper }}
+      </div>
+      <div>
+        <div style="font-weight:600">{{ u.username }}</div>
+        <div style="font-size:.85rem; color:var(--gray)">Klik untuk buka percakapan</div>
+      </div>
+      <div style="margin-left:auto; color:var(--gray)">→</div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">💬</div>
+    <h3>Belum ada pesan</h3>
+    <p>Mulai chat dari halaman produk</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

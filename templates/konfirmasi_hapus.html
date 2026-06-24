@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Hapus Stock{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="form-card" style="text-align:center; max-width:480px">
+    <div style="font-size:4rem; margin-bottom:16px">🗑️</div>
+    <h2 style="font-size:1.3rem; margin-bottom:12px">Hapus Stock?</h2>
+    <p style="color:var(--gray); margin-bottom:24px">Produk "<strong>{{ produk.nama_produk }}</strong>" akan dihapus dan tidak dapat dikembalikan.</p>
+    <form method="post" style="display:flex; gap:12px; justify-content:center">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger btn-lg">Ya, Hapus</button>
+      <a href="{% url 'detail_produk' pk=produk.pk %}" class="btn btn-outline btn-lg">Batal</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

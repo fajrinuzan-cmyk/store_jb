@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Daftar{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="form-card" style="max-width:520px; margin-top:40px">
+    <div style="text-align:center; margin-bottom:28px">
+      <div style="font-size:3rem">👋</div>
+      <h1 class="form-title" style="margin-bottom:4px">Daftar Akun Baru</h1>
+      <p style="color:var(--gray); font-size:.9rem">Mulai jual beli akun game sekarang</p>
+    </div>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="form-group">
+        <label>{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}<div class="error-msg">{{ error }}</div>{% endfor %}
+      </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top:8px">Daftar Sekarang</button>
+    </form>
+    <div style="text-align:center; margin-top:20px; font-size:.9rem; color:var(--gray)">
+      Sudah punya akun? <a href="{% url 'login' %}" style="color:var(--primary); font-weight:600">Masuk</a>
+    </div>
+  </div>
+</div>
+<style>
+input, select { width:100%; padding:11px 14px; border:2px solid var(--border); border-radius:8px; font-family:inherit; font-size:.95rem; outline:none; }
+input:focus, select:focus { border-color:var(--primary); }
+</style>
+{% endblock %}
